@@ -291,3 +291,9 @@ article.post .post-date ~ *, .post-header + .post-body { text-align: left; }
 .wrap { padding-top: 1rem; }
 .site-title { flex-direction: row; gap: .7rem; }
 .site-logo { width: 2.4rem; height: 2.4rem; }
+
+/* Poemas: centrados, con los versos tal como se escriben */
+.post-header + .post-body.poem { text-align: center; }
+.post-body.poem p { white-space: pre-line; text-indent: 0; margin: 0 0 1.6rem; hyphens: manual; }
+.post-body.poem br { display: none; }
+.post-header:has(.post-date) + .post-body.poem > p:first-of-type::first-letter { float: none; font: inherit; padding: 0; color: inherit; }

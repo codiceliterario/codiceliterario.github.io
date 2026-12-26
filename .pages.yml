@@ -12,4 +12,5 @@ content:
       - { name: subtitle, label: Subtítulo, type: string }
       - { name: image, label: Miniatura, type: image }
       - { name: date, label: Fecha, type: date, required: true }
-      - { name: body, label: Texto, type: rich-text }
+      - { name: poem, label: Es un poema, type: boolean }
+      - { name: body, label: Texto, type: code, options: { format: markdown } }
