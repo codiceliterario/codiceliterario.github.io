@@ -5,8 +5,11 @@ title: Entradas
 <ul class="post-list">
   {% for post in site.posts %}
   <li>
-    <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%d/%m/%Y" }}</time>
     <a href="{{ post.url | relative_url }}">{{ post.title | escape }}</a>
+    <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%d/%m/%Y" }}</time>
+    <p>{{ post.excerpt | strip_html | truncatewords: 28 }}</p>
   </li>
+  {% else %}
+  <li><p>Todavía no hay entradas.</p></li>
   {% endfor %}
 </ul>
