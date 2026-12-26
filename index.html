@@ -2,14 +2,17 @@
 layout: default
 title: Entradas
 ---
-<ul class="post-list">
+<ul class="cards">
   {% for post in site.posts %}
   <li>
-    <a href="{{ post.url | relative_url }}">{{ post.title | escape }}</a>
-    <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%d/%m/%Y" }}</time>
-    <p>{{ post.excerpt | strip_html | truncatewords: 28 }}</p>
+    <a class="card" href="{{ post.url | relative_url }}">
+      <img src="{{ post.image | default: '/assets/img/favicon.svg' | relative_url }}" alt="">
+      <span>
+        <strong>{{ post.title | escape }}</strong>
+        {% if post.subtitle %}<em>{{ post.subtitle | escape }}</em>{% endif %}
+        <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%d/%m/%Y" }}</time>
+      </span>
+    </a>
   </li>
-  {% else %}
-  <li><p>Todavía no hay entradas.</p></li>
   {% endfor %}
 </ul>

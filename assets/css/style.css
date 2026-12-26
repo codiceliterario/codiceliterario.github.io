@@ -17,9 +17,9 @@
   --paper: #ECEAE3;
   --ink: #26334D;
   --ink-soft: #5A647C;
-  --accent: #7A2E3A;
+  --accent: #5A4A8C;
   --rule: #B9B7AC;
-  --mark: #E2D3CF;
+  --mark: #D8D3E6;
   --serif: "EB Garamond", Garamond, Georgia, serif;
   --display: "Michelangelus", "EB Garamond", Garamond, Georgia, serif;
   --mono: ui-monospace, "Courier New", Courier, monospace;
@@ -30,9 +30,9 @@
     --paper: #1A1E2A;
     --ink: #D8D5CA;
     --ink-soft: #9798A4;
-    --accent: #D89AA2;
+    --accent: #AB9FD8;
     --rule: #3A4054;
-    --mark: #4A2C36;
+    --mark: #332E52;
   }
 }
 
@@ -259,16 +259,18 @@ a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 .site-header { flex-direction: column; align-items: center; text-align: center; gap: .4rem; border-bottom: 3px double var(--rule); }
 .site-title { flex-direction: column; font-size: 2.6rem; }
 .site-logo { width: 2.8rem; height: 2.8rem; }
-.site-motto { margin: 0 0 .6rem; font-style: italic; color: var(--ink-soft); }
 .site-footer { border-top: 3px double var(--rule); }
 
-/* Índice de entradas */
-.post-list li { display: block; padding: 1.6rem 0; text-align: center; }
-.post-list li + li { border-top: 1px solid var(--rule); }
-.post-list a { display: block; font-size: 1.8rem; line-height: 1.25; text-decoration: none; }
-.post-list a:hover { text-decoration: underline; }
-.post-list time { font-size: 1rem; }
-.post-list p { max-width: 32rem; margin: .5rem auto 0; }
+/* Tarjetas de la portada */
+.cards { list-style: none; margin: 0; padding: 0; display: grid; gap: 1.25rem; }
+.card { display: flex; align-items: center; gap: 1.25rem; padding: 1rem; border: 1px solid var(--rule); color: var(--ink); text-decoration: none; }
+.card:hover { border-color: var(--accent); }
+.card:hover strong { color: var(--accent); }
+.card img { flex: none; width: 7rem; height: 7rem; object-fit: cover; }
+.card span { display: flex; flex-direction: column; min-width: 0; }
+.card strong { font-family: var(--display); font-size: 1.7rem; font-weight: 400; line-height: 1.25; }
+.card time { font-size: .95rem; color: var(--ink-soft); margin-top: .4rem; }
+@media (max-width: 34rem) { .card img { width: 5rem; height: 5rem; } .card strong { font-size: 1.4rem; } }
 
 /* Entrada con capitular */
 .post-header { text-align: center; }
@@ -277,7 +279,10 @@ article.post .post-date ~ *, .post-header + .post-body { text-align: left; }
   float: left; font-family: var(--display); font-size: 3.6em; line-height: .9;
   padding: .06em .12em 0 0; color: var(--accent);
 }
-@media (max-width: 34rem) { .site-title { font-size: 2.1rem; } .post-list a { font-size: 1.5rem; } }
+@media (max-width: 34rem) { .site-title { font-size: 2.1rem; } }
 
 /* Poemas: sin sangría y con aire entre estrofas */
 .post-body p.poema { text-indent: 0; margin: 0 0 1.6rem; hyphens: manual; }
+.site-motto { margin: 0 0 .6rem; font-style: italic; color: var(--ink-soft); }
+.card { justify-content: flex-start; text-align: left; }
+.card img { background: rgba(130,140,170,.12); }
