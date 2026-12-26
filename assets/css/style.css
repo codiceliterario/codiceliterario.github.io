@@ -286,3 +286,8 @@ article.post .post-date ~ *, .post-header + .post-body { text-align: left; }
 .site-motto { margin: 0 0 .6rem; font-style: italic; color: var(--ink-soft); }
 .card { justify-content: flex-start; text-align: left; }
 .card img { background: rgba(130,140,170,.12); }
+
+/* Logo a la izquierda del título y menos aire arriba */
+.wrap { padding-top: 1rem; }
+.site-title { flex-direction: row; gap: .7rem; }
+.site-logo { width: 2.4rem; height: 2.4rem; }
