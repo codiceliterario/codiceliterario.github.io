@@ -297,3 +297,6 @@ article.post .post-date ~ *, .post-header + .post-body { text-align: left; }
 .post-body.poem p { white-space: pre-line; text-indent: 0; margin: 0 0 1.6rem; hyphens: manual; }
 .post-body.poem br { display: none; }
 .post-header:has(.post-date) + .post-body.poem > p:first-of-type::first-letter { float: none; font: inherit; padding: 0; color: inherit; }
+
+/* Imagen de la entrada */
+.post-image { display: block; width: 14rem; height: 14rem; max-width: 100%; object-fit: cover; margin: 0 auto 1.5rem; }
